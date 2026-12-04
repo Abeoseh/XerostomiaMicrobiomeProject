@@ -48,7 +48,7 @@ for (i in 7:length(microbiome_data)){
   
   roc_curve = roc(response = microbiome_data$Group_encoded, predictor = bacteria_data)
   
-  thres_spec_sens = data.frame("Thres" = roc_curve$thresholds, "Spec." = roc_curve$sensitivities, "Sens." = roc_curve$specificities)
+  thres_spec_sens = data.frame("Thres" = roc_curve$thresholds, "Spec." = roc_curve$specificities, "Sens." = roc_curve$sensitivities)
   thres_spec_sens <- thres_spec_sens[thres_spec_sens$Thres != -Inf,]
   thres_spec_sens <- filter(thres_spec_sens, Thres == min(thres_spec_sens$Thres))
   
